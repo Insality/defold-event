@@ -218,13 +218,13 @@ local function resolve_promise(target_promise, value)
 		return
 	end
 
-	M._share_cancellation(target_promise, value)
-
+	-- A settled promise has nothing left to cancel: sharing would subscribe, and a subscribe fails outside a script instance (final)
 	if value:is_resolved() then
 		target_promise:resolve(value.value)
 	elseif value:is_rejected() then
 		target_promise:reject(value.value)
 	else
+		M._share_cancellation(target_promise, value)
 		value:next(function(val)
 			target_promise:resolve(val)
 		end, function(reason)

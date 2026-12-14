@@ -1091,6 +1091,23 @@ return function()
 			end)
 
 
+			it("Promise next returning settled promise subscribes nothing", function()
+				local root = promise.create()
+				local inner = promise.rejected("inner")
+				local tail = root:next(nil, function() return inner end)
+				local final = root:finally(function() end)
+
+				root:reject("root")
+
+				assert(tail:is_rejected())
+				assert(tail.value == "inner")
+				assert(final:is_rejected())
+				assert(final.value == "root")
+				assert(inner.cancellation ~= root.cancellation)
+				assert(root.on_cancel:is_empty())
+			end)
+
+
 			it("Promise cancel on settled head rejects pending next tail", function()
 				local cleanup_called = false
 				local root = promise.create()
