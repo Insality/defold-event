@@ -34,10 +34,10 @@ delay(1):next(show):catch(fail)             -- Promise: async chain
 
 Open your `game.project` file and add the following line to the dependencies field under the project section:
 
-**[Defold Event](https://github.com/Insality/defold-event/archive/refs/tags/22.zip)**
+**[Defold Event](https://github.com/Insality/defold-event/archive/refs/tags/23.zip)**
 
 ```
-https://github.com/Insality/defold-event/archive/refs/tags/22.zip
+https://github.com/Insality/defold-event/archive/refs/tags/23.zip
 ```
 
 ### Library Size
@@ -370,6 +370,9 @@ If you have any issues, questions or suggestions please [create an issue](https:
 ### **V22**
 	- `event:trigger` allocates nothing per subscriber: arguments go straight to `xpcall` (LuaJIT). Lua 5.1 (HTML5) keeps the previous path.
 	- `promise:next` creates the child promise with the parent cancellation at once, no `on_cancel` forwarder per link.
+
+### **V23**
+	- A handler that returns a settled promise (as `finally` does on reject) no longer shares cancellation with it. Nothing subscribes, so a rejection in `final` no longer fails with "Script instance is not set".
 
 </details>
 
