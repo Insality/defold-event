@@ -57,9 +57,13 @@ static dmExtension::Result Initialize(dmExtension::Params* params) {
 	return dmExtension::RESULT_OK;
 }
 
+#ifdef DM_DECLARE_EXTENSION_3 // Defold 1.14.2+
 static dmExtension::Result RegisterEventCM(dmExtension::HExtension extension) {
 	dmExtension::SetInitializeFn(extension, Initialize);
 	return dmExtension::RESULT_OK;
 }
 
 DM_DECLARE_EXTENSION(EventCM, RegisterEventCM, 0);
+#else
+DM_DECLARE_EXTENSION(EventCM, "EventCM", 0, 0, Initialize, 0, 0, 0);
+#endif
