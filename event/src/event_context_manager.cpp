@@ -1,4 +1,3 @@
-#define LIB_NAME "EventCM"
 #define MODULE_NAME "event_context_manager"
 
 #include <dmsdk/sdk.h>
@@ -58,4 +57,9 @@ static dmExtension::Result Initialize(dmExtension::Params* params) {
 	return dmExtension::RESULT_OK;
 }
 
-DM_DECLARE_EXTENSION(EventCM, LIB_NAME, 0, 0, Initialize, 0, 0, 0)
+static dmExtension::Result RegisterEventCM(dmExtension::HExtension extension) {
+	dmExtension::SetInitializeFn(extension, Initialize);
+	return dmExtension::RESULT_OK;
+}
+
+DM_DECLARE_EXTENSION(EventCM, RegisterEventCM, 0);
