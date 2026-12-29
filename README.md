@@ -34,10 +34,10 @@ delay(1):next(show):catch(fail)             -- Promise: async chain
 
 Open your `game.project` file and add the following line to the dependencies field under the project section:
 
-**[Defold Event](https://github.com/Insality/defold-event/archive/refs/tags/23.zip)**
+**[Defold Event](https://github.com/Insality/defold-event/archive/refs/tags/24.zip)**
 
 ```
-https://github.com/Insality/defold-event/archive/refs/tags/23.zip
+https://github.com/Insality/defold-event/archive/refs/tags/24.zip
 ```
 
 ### Library Size
@@ -373,6 +373,9 @@ If you have any issues, questions or suggestions please [create an issue](https:
 
 ### **V23**
 	- A handler that returns a settled promise (as `finally` does on reject) no longer shares cancellation with it. Nothing subscribes, so a rejection in `final` no longer fails with "Script instance is not set".
+
+### **V24**
+	- Native extension uses the new `DM_DECLARE_EXTENSION` registration on Defold 1.14.2+, no deprecation warning on build. Older Defold versions keep the previous path. Thanks to [britzl](https://github.com/britzl)!
 
 </details>
 
